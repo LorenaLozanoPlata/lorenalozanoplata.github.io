@@ -309,3 +309,38 @@ a.card.indice:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(1
 @media print { .arriba, .buscador, .llamada { display: none; } }
 @media (max-width: 1020px) { .indice-pagina { position: static; } }
 main > .llamada:last-child { margin-bottom: -72px; border-bottom: 1px solid rgba(255,255,255,.08); }
+
+/* --- Paleta propia (propuesta del 21/12/2026) ---
+   Un solo acento, turquesa, en lugar del rojo y el azul claro del GEC.
+   Para volver a la paleta del GEC basta con borrar este bloque. */
+:root {
+  --rojo: #087570;        /* acento sobre fondo claro: botones, numeración, líneas */
+  --rojo-claro: #3fd1c4;  /* acento sobre fondo oscuro */
+  --azul-claro: #3fd1c4;
+}
+.btn--rojo:hover { background: #0a8c86; }
+.nav a.idioma { color: #9fe8e0; border-color: rgba(63,209,196,.45); }
+.linea:nth-child(3n+1) { border-top-color: var(--tinta-2); }
+.linea:nth-child(3n+2) { border-top-color: var(--azul-vivo); }
+.linea:nth-child(3n) { border-top-color: var(--rojo); }
+.hito::before { background: linear-gradient(var(--rojo), var(--azul-vivo)); }
+
+/* Fechas en gris: el título manda */
+.lista .anio, .proy .periodo { color: var(--suave); font-weight: 500; }
+
+/* Menos franjas oscuras: cifras y llamada final sobre fondo claro */
+.cifras-banda { background: var(--tarjeta); color: var(--texto); border-top: none; border-bottom: 1px solid var(--borde); }
+.cifras-banda div.c { border-left-color: var(--borde); }
+.cifras-banda strong { color: var(--tinta-2); }
+.cifras-banda span { color: var(--suave); }
+@media (max-width: 760px) { .cifras-banda div.c { border-top-color: var(--borde); } }
+.llamada { background: var(--tarjeta); color: var(--texto); border-top: 3px solid var(--rojo); }
+.llamada h2 { color: var(--texto); }
+.llamada p { color: var(--suave); }
+.llamada .btn--linea { color: var(--texto); border-color: var(--borde); }
+.llamada .btn--linea:hover { border-color: var(--rojo); }
+main > .llamada:last-child { border-bottom: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cifras-banda strong { color: #fff; }
+  :root:not([data-theme="light"]) .filtros button.activo { background: var(--rojo); border-color: var(--rojo); }
+}
