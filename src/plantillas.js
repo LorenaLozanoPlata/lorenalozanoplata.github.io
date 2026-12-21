@@ -14,7 +14,7 @@ const recorta = (t, n = 158) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(" 
 
 // Copia los datos en inglés con el diccionario de en.js. Avisa de lo que falte.
 // Los títulos de publicaciones, revistas, autores y direcciones web no se traducen.
-const FIJOS = new Set(["url", "doi", "autores", "correo", "revista", "referencia", "numero", "inventores", "titular"]);
+const FIJOS = new Set(["portal", "url", "doi", "autores", "correo", "revista", "referencia", "numero", "inventores", "titular"]);
 const PUBS = new Set(["articulos", "libros", "preprints", "congresos"]);
 function traducir(D, pares, avisar) {
   const exactos = new Map(pares.filter(([k]) => !k.endsWith("…")));
@@ -54,6 +54,12 @@ function generar(D, idioma) {
   const EN = idioma === "en";
   const t = (es, en) => (EN ? en : es);
   const PREF = EN ? "" : "es/";
+  // Portal Científico de la UAH, en el idioma de la página
+  const PORTAL = "https://portalcientifico.uah.es/";
+  const portal = (ruta) => PORTAL + ruta + (EN ? "?lang=en" : "");
+  const pestana = (p) => portal("investigadores/150820/" + p);
+  const enPortal = (ruta) => (ruta ? " · " + enlaceExt(portal(ruta), t("Ficha en el portal UAH", "UAH portal record")) : "");
+  const masPortal = (p, es, en) => `<p class="meta" style="margin-top:28px">${t(es, en)} ${enlaceExt(pestana(p), t("Portal Científico de la UAH", "UAH Research Portal"))}.</p>`;
   const P = D.persona;
   const URL_SITIO = P.url.endsWith("/") ? P.url : P.url + "/";
   const nProy = D.proyectosIP.length + D.proyectosMiembro.length;
@@ -130,7 +136,7 @@ function generar(D, idioma) {
     <div class="footer__inner">
       <div class="pie-marca">${marca("")}<div><strong>${esc(P.nombre)}</strong><br>${esc(P.cargo)}<br>${esc(P.universidad)}</div></div>
       <div><h4>${t("Contacto", "Contact")}</h4><a href="mailto:${esc(P.correo)}">${esc(P.correo)}</a><br>${esc(P.direccion[1])}<br>${esc(P.direccion[3])}</div>
-      <div><h4>${t("Enlaces", "Links")}</h4>${enlaceExt(P.grupo.url, t("Web del GEC", "GEC website"))}<br>${enlaceExt(P.portal, t("Portal científico de la UAH", "UAH research portal"))}<br>${enlaceExt(P.perfiles[1][1], "ORCID")}</div>
+      <div><h4>${t("Enlaces", "Links")}</h4>${enlaceExt(P.grupo.url, t("Web del GEC", "GEC website"))}<br>${enlaceExt(pestana("detalle"), t("Portal científico de la UAH", "UAH research portal"))}<br>${enlaceExt(P.perfiles[1][1], "ORCID")}</div>
     </div>
   </footer>
   <script src="${rec}main.js" defer></script>
@@ -150,7 +156,7 @@ function generar(D, idioma) {
   function listaPublicaciones(pubs, id) {
     return `<ul class="lista"${id ? ` id="${id}"` : ""}>${pubs.map((p) => `
       <li${id ? ` data-f="${etapa(p.anio)}${p.p ? " primera" : ""}"` : ""}><span class="anio">${p.anio}</span><div><div class="t">${esc(p.titulo)}</div>
-      <div class="meta">${autores(p.autores)}. <em>${esc(p.revista)}</em>${p.detalle ? ", " + esc(p.detalle) : ""}.${p.doi ? " DOI: " + enlaceExt("https://doi.org/" + p.doi, p.doi) : p.url ? " " + enlaceExt(p.url, "IEEE Xplore") : ""}</div></div></li>`).join("")}</ul>`;
+      <div class="meta">${autores(p.autores)}. <em>${esc(p.revista)}</em>${p.detalle ? ", " + esc(p.detalle) : ""}.${p.doi ? " DOI: " + enlaceExt("https://doi.org/" + p.doi, p.doi) : p.url ? " " + enlaceExt(p.url, "IEEE Xplore") : ""}${enPortal(p.portal)}</div></div></li>`).join("")}</ul>`;
   }
   function filtros(lista, pubs) {
     const op = [["", t("Todo", "All")], ["e2020", t("Desde 2020", "Since 2020")], ["e2010", "2010 – 2019"], ["e2000", t("Antes de 2010", "Before 2010")], ["primera", t("Primera autora", "First author")]]
@@ -161,9 +167,9 @@ function generar(D, idioma) {
   const listaHitos = (l) => `<ul class="lista lista--ancha">${l.map((x) => `<li><span class="anio">${esc(x.anio)}</span><div><div class="t">${esc(x.t)}</div>${x.m || x.url ? `<div class="meta">${esc(x.m)}${x.url ? " " + enlaceExt(x.url, x.enlace) : ""}</div>` : ""}</div></li>`).join("")}</ul>`;
   const listaProyectos = (l) => `<ul class="proy">${l.map((p) => `
           <li><div><div class="t">${esc(p.titulo)}</div>
-            <div class="meta"><span class="periodo">${esc(p.periodo)}</span>${[p.financiador ? esc(p.financiador) : "", p.referencia ? "Ref. " + esc(p.referencia) : ""].filter(Boolean).join(" · ")}</div>${p.nota ? `<div class="nota">${esc(p.nota)}</div>` : ""}</div></li>`).join("")}</ul>`;
+            <div class="meta"><span class="periodo">${esc(p.periodo)}</span>${[p.financiador ? esc(p.financiador) : "", p.referencia ? "Ref. " + esc(p.referencia) : ""].filter(Boolean).join(" · ")}${enPortal(p.portal)}</div>${p.nota ? `<div class="nota">${esc(p.nota)}</div>` : ""}</div></li>`).join("")}</ul>`;
   const tarjetas = (l, clase = "hito") => `<div class="grid">${l.map((x) => `<div class="card ${clase}"><h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p></div>`).join("")}</div>`;
-  const perfiles = P.perfiles.map(([n, u]) => enlaceExt(u, n));
+  const perfiles = P.perfiles.map(([n, u]) => enlaceExt(u.startsWith(PORTAL) ? pestana("detalle") : u, n));
 
   function bloqueEBT(enlaces) {
     const E = D.ebt;
@@ -282,7 +288,7 @@ function generar(D, idioma) {
     [t("Líneas de investigación", "Research lines"), `<div class="grid">${D.lineas.map((l, i) => `<div class="card linea"><span class="num">${dos(i + 1)}</span><h3>${esc(l.titulo)}</h3><p>${esc(l.texto)}</p><div class="tags">${l.etiquetas.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</div></div>`).join("")}</div>`],
     [t("Proyectos como investigadora principal", "Projects as principal investigator"), listaProyectos(D.proyectosIP), D.proyectosIP.length],
     [t("Proyectos como miembro del equipo", "Projects as team member"), listaProyectos(D.proyectosMiembro), D.proyectosMiembro.length]
-  ])}<p class="meta" style="margin-top:28px">${t("Los contratos con empresas están en", "Contracts with industry are listed under")} <a href="../${R.transferencia}">${t("Transferencia", "Technology transfer")}</a>.</p></div>`,
+  ])}${masPortal("financiacion", "Fechas, convocatorias y equipos de cada proyecto, en la pestaña de financiación del", "Dates, calls and teams for each project are in the funding tab of the")}<p class="meta">${t("Los contratos con empresas están en", "Contracts with industry are listed under")} <a href="../${R.transferencia}">${t("Transferencia", "Technology transfer")}</a>.</p></div>`,
     t(`Líneas de investigación y proyectos competitivos de ${P.nombre}: trazado de rayos, sección radar, inteligencia artificial, Cátedra ENIA IA3 con Indra y SIMUVIAL.`, `Research lines and competitive projects of ${P.nombre}: ray tracing, radar cross section, artificial intelligence, and the ENIA IA3 Chair with Indra.`));
 
   const anclas = t(["articulos", "libros", "preprints", "congresos"], ["articles", "books", "preprints", "conferences"]);
@@ -294,7 +300,9 @@ function generar(D, idioma) {
       ["Preprints", listaPublicaciones(D.preprints), D.preprints.length, anclas[2]],
       [t("Comunicaciones a congresos", "Conference papers"), filtros("congs", D.congresos) + listaPublicaciones(D.congresos, "congs"), D.congresos.length, anclas[3]]
     ])}
-    <p class="meta" style="margin-top:28px">${t("Métricas actualizadas en", "Up-to-date metrics on")} ${perfiles[2]}, ${perfiles[3]} ${t("y", "and")} ${perfiles[4]}.</p></div>`,
+    ${masPortal("publicaciones", "Todas las publicaciones, con su acceso abierto cuando lo hay, en el", "All publications, with open-access versions where available, are in the")}
+    ${masPortal("colaboracion", "Coautores e instituciones con las que colaboro, en el", "Co-authors and partner institutions are shown in the")}
+    <p class="meta">${t("Métricas actualizadas en", "Up-to-date metrics on")} ${perfiles[2]}, ${perfiles[3]} ${t("y", "and")} ${perfiles[4]}.</p></div>`,
     t(`Artículos de ${P.nombre} en IEEE Transactions on Antennas and Propagation, IEEE TAES, Computer Physics Communications y otras revistas, y comunicaciones a congresos.`, `Articles by ${P.nombre} in IEEE Transactions on Antennas and Propagation, IEEE TAES, Computer Physics Communications and other journals, and conference papers.`));
 
   const X = D.patente;
@@ -303,7 +311,7 @@ function generar(D, idioma) {
     [t("Patente", "Patent"), `<div class="card hito"><h3>${esc(X.titulo)}</h3><p>${esc(X.numero)}, ${t("concedida el", "granted on")} ${esc(X.concedida)}. ${t("Inventores", "Inventors")}: ${esc(X.inventores)}. ${t("Titular", "Assignee")}: ${esc(X.titular)}. ${esc(X.licencia)}. ${enlaceExt(X.url, t("Ver la patente", "View the patent"))}</p></div>`],
     [t("Contratos como investigadora principal", "Contracts as principal investigator"), listaProyectos(D.contratosIP), D.contratosIP.length],
     [t("Contratos como miembro del equipo", "Contracts as team member"), listaProyectos(D.contratosMiembro), D.contratosMiembro.length]
-  ])}</div>`, t(`Transferencia de ${P.nombre}: cofundadora de newFASANT, adquirida por Altair en 2019, patente estadounidense y contratos con ESA, Volvo, NASA JPL o Acciona.`, `Technology transfer by ${P.nombre}: co-founder of newFASANT, acquired by Altair in 2019, a US patent and contracts with ESA, Volvo, NASA JPL and Acciona.`));
+  ])}${masPortal("financiacion", "Fechas, entidades y equipos de cada contrato, en la pestaña de financiación del", "Dates, partners and teams for each contract are in the funding tab of the")}</div>`, t(`Transferencia de ${P.nombre}: cofundadora de newFASANT, adquirida por Altair en 2019, patente estadounidense y contratos con ESA, Volvo, NASA JPL o Acciona.`, `Technology transfer by ${P.nombre}: co-founder of newFASANT, acquired by Altair in 2019, a US patent and contracts with ESA, Volvo, NASA JPL and Acciona.`));
 
   const C = D.docencia;
   paginaSeccion("docencia", `<section class="cifras-banda"><div class="wrap">${C.cifras.map(([v, x]) => `<div class="c"><strong>${esc(v)}</strong><span>${esc(x)}</span></div>`).join("")}</div></section>
@@ -320,7 +328,7 @@ function generar(D, idioma) {
     [t("Cargos académicos", "Academic posts"), listaHitos(D.cargos), D.cargos.length],
     [t("Coordinación y calidad", "Coordination and quality"), listaHitos(D.coordinacion)],
     [t("Órganos de representación y comisiones", "Representative bodies and committees"), listaHitos(D.representacion)]
-  ])}<p class="meta" style="margin-top:28px">${t("La dirección de proyectos está en", "Project leadership is listed under")} <a href="../${R.investigacion}">${t("Investigación", "Research")}</a>${t(" y la de contratos, en", ", and contract leadership under")} <a href="../${R.transferencia}">${t("Transferencia", "Technology transfer")}</a>.</p></div>`,
+  ])}${masPortal("tesis", "Tesis dirigidas y tribunales, también en el", "Supervised theses and PhD examination boards are also listed in the")}<p class="meta">${t("La dirección de proyectos está en", "Project leadership is listed under")} <a href="../${R.investigacion}">${t("Investigación", "Research")}</a>${t(" y la de contratos, en", ", and contract leadership under")} <a href="../${R.transferencia}">${t("Transferencia", "Technology transfer")}</a>.</p></div>`,
     t(`Tesis doctorales dirigidas por ${P.nombre} y cargos en la Universidad de Alcalá: subdirectora y secretaria de Departamento, vicesecretaria de Escuela y coordinadora de Calidad.`, `PhD theses supervised by ${P.nombre} and posts at the University of Alcalá: deputy head and secretary of Department, deputy secretary of School and quality coordinator.`));
 
   paginaSeccion("evaluacion", `<div class="wrap">${bloques([
