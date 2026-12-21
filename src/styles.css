@@ -105,14 +105,14 @@ h1, h2, h3 { font-family: var(--f-titulo); letter-spacing: -.015em; }
 /* Banda de cifras */
 .cifras-banda { background: var(--tinta-2); color: #fff; border-top: 1px solid rgba(255,255,255,.08); }
 .cifras-banda .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
-.cifras-banda div.c { padding: 26px 20px 24px; border-left: 1px solid rgba(255,255,255,.1); }
-.cifras-banda div.c:first-child { border-left: none; padding-left: 0; }
+.cifras-banda .c { padding: 26px 20px 24px; border-left: 1px solid rgba(255,255,255,.1); }
+.cifras-banda .c:first-child { border-left: none; padding-left: 0; }
 .cifras-banda strong { display: block; font-family: var(--f-titulo); font-size: 38px; line-height: 1; font-weight: 600; }
 .cifras-banda span { display: block; margin-top: 8px; font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #9fb3d9; }
 @media (max-width: 760px) {
   .cifras-banda .wrap { grid-template-columns: 1fr 1fr; }
-  .cifras-banda div.c:nth-child(3) { border-left: none; padding-left: 0; }
-  .cifras-banda div.c { padding: 20px 14px; border-top: 1px solid rgba(255,255,255,.08); }
+  .cifras-banda .c:nth-child(3) { border-left: none; padding-left: 0; }
+  .cifras-banda .c { padding: 20px 14px; border-top: 1px solid rgba(255,255,255,.08); }
 }
 
 /* ---------- Contenido ---------- */
@@ -330,10 +330,10 @@ main > .llamada:last-child { margin-bottom: -72px; border-bottom: 1px solid rgba
 
 /* Menos franjas oscuras: cifras y llamada final sobre fondo claro */
 .cifras-banda { background: var(--tarjeta); color: var(--texto); border-top: none; border-bottom: 1px solid var(--borde); }
-.cifras-banda div.c { border-left-color: var(--borde); }
+.cifras-banda .c { border-left-color: var(--borde); }
 .cifras-banda strong { color: var(--tinta-2); }
 .cifras-banda span { color: var(--suave); }
-@media (max-width: 760px) { .cifras-banda div.c { border-top-color: var(--borde); } }
+@media (max-width: 760px) { .cifras-banda .c { border-top-color: var(--borde); } }
 .llamada { background: var(--tarjeta); color: var(--texto); border-top: 3px solid var(--rojo); }
 .llamada h2 { color: var(--texto); }
 .llamada p { color: var(--suave); }
@@ -344,3 +344,10 @@ main > .llamada:last-child { border-bottom: none; }
   :root:not([data-theme="light"]) .cifras-banda strong { color: #fff; }
   :root:not([data-theme="light"]) .filtros button.activo { background: var(--rojo); border-color: var(--rojo); }
 }
+
+/* Cifras enlazables de Docencia */
+.cifras-banda a.c { display: block; color: inherit; text-decoration: none; }
+.cifras-banda a.c span::after { content: " →"; }
+.cifras-banda a.c:hover strong, .cifras-banda a.c:focus-visible strong { color: #3fd1c4; }
+.cifras-banda a.c:hover span { color: #fff; }
+.bloque[id] { scroll-margin-top: 90px; }

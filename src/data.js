@@ -294,8 +294,47 @@ const patente = {
 
 // ---------- Docencia ----------
 const docencia = {
-  resumen: "Doy clase en la Universidad de Alcalá desde hace casi veinte años, en siete titulaciones de grado y máster, sobre todo en Informática y Telecomunicación.",
-  cifras: [["2.787", "horas impartidas"], ["7", "titulaciones"], ["12", "proyectos de innovación"], ["3", "quinquenios"]],
+  resumen: "Doy clase en la Universidad de Alcalá desde hace casi veinte años, en ocho titulaciones oficiales de grado y máster, casi todas de Informática.",
+  cifras: [["2.951", "horas impartidas", "bloque-horas"], ["8", "titulaciones", "bloque-titulaciones"], ["12", "proyectos de innovación", "bloque-innovacion"], ["3", "quinquenios", "bloque-quinquenios"]],
+  // Horas por curso según las hojas de servicios de carácter académico de la UAH.
+  // Hasta 2008-09 vienen en créditos LRU (1 crédito = 10 h); en 2009-10, en ECTS (8 h en grado y 7 h en máster, según la propia hoja).
+  cursos: [
+    ["2006-07", 12, "Técnicas de Optimización de Sistemas (Ingenierías Técnicas en Informática de Gestión y de Sistemas)"],
+    ["2007-08", 276, "Agentes Inteligentes e Inteligencia Artificial e Ingeniería del Conocimiento (Ingeniería en Informática); Cálculo Numérico; Metodología de la Programación (Ingenierías Técnicas en Informática)"],
+    ["2008-09", 210, "Inteligencia Artificial e Ingeniería del Conocimiento (Ingeniería en Informática); Estadística Computacional; Metodología de la Programación y su laboratorio (Ingenierías Técnicas en Informática)"],
+    ["2009-10", 179, "Programación (Grados en Ingeniería Informática y en Sistemas de Información); Diseño de Prácticas y Uso de Software de Simulación para Tecnología (Máster en Formación del Profesorado); Tecnología Web Multimedia (Máster en Ingeniería del Software para la Web)"],
+    ["2010-11", 126, "Desarrollo del Software (Grado en Ingeniería de Computadores); Programación (Grado en Sistemas de Información); Diseño de Prácticas…; Tecnología Web Multimedia"],
+    ["2011-12", 216, "Desarrollo del Software (Grado en Ingeniería de Computadores); Programación (Grado en Sistemas de Información); Diseño de Prácticas…; Tecnología Web Multimedia"],
+    ["2012-13", 220, "Bases de Datos y Programación (Grado en Sistemas de Información); Diseño de Prácticas…; Tecnología Web Multimedia"],
+    ["2013-14", 70, "Fundamentos de Programación (Grado en Ingeniería Informática); Diseño de Prácticas…; Tecnologías de Cliente Web"],
+    ["2014-15", 146, "Fundamentos de Programación (Grado en Ingeniería de Computadores); Programación (Grados en Ingeniería Informática y en Sistemas de Información); Diseño de Prácticas…; Tecnologías de Cliente Web"],
+    ["2015-16", 116, "Programación (Grados en Ingeniería Informática y en Sistemas de Información); Diseño de Prácticas…; Tecnologías de Cliente Web"],
+    ["2016-17", 164, "Estructuras de Datos (Grados en Ingeniería de Computadores y en Sistemas de Información); Programación (Grados en Ingeniería Informática y en Sistemas de Información); Tecnologías de Cliente Web"],
+    ["2017-18", 179, "Estructuras de Datos (Grados en Ingeniería de Computadores y en Sistemas de Información); Fundamentos de Programación y Programación; Tecnologías de Cliente Web"],
+    ["2018-19", 176, "Programación (Grados en Ingeniería Informática y en Sistemas de Información); Diseño de Prácticas…; Tecnologías de Cliente Web"],
+    ["2019-20", 176, "Algoritmia y Complejidad (Grado en Ingeniería Informática); Programación (Grado en Sistemas de Información); Diseño de Prácticas…; Tecnologías de Cliente Web"],
+    ["2020-21", 132, "Algoritmia y Complejidad (Grado en Ingeniería Informática); Programación (Grado en Sistemas de Información); Diseño de Prácticas…"],
+    ["2021-22", 150, "Algoritmia y Complejidad (Grado en Ingeniería Informática); Programación (Grado en Sistemas de Información)"],
+    ["2022-23", 160, "Bases de Datos y Desarrollo del Software (Grado en Ingeniería de Computadores); Programación (Grado en Ingeniería Informática y doble grado con ADE)"],
+    ["2023-24", 0, "Año sabático"],
+    ["2024-25", 243, "Bases de Datos (Grado en Sistemas de Información); Desarrollo del Software (Grado en Ingeniería de Computadores); Algoritmia y Complejidad (doble grado con ADE); Diseño de Prácticas…"]
+  ],
+  notaHoras: "Antes de 2006-07 y fuera de estas hojas: colaboración docente como becaria (Análisis Matemático y Estadística Computacional, 2005-2007) y el Máster propio en Lenguajes e Ingeniería Web (2009-10, 41 h).",
+  titulaciones: [
+    { titulo: "Grado en Ingeniería Informática", texto: "Desde 2009-10. También en el doble grado con Administración y Dirección de Empresas." },
+    { titulo: "Grado en Ingeniería en Sistemas de Información", texto: "Desde 2009-10." },
+    { titulo: "Grado en Ingeniería de Computadores", texto: "Desde 2010-11." },
+    { titulo: "Ingeniería en Informática", texto: "2007-2009 (plan extinguido)." },
+    { titulo: "Ingeniería Técnica en Informática de Gestión", texto: "2006-2009 (plan extinguido)." },
+    { titulo: "Ingeniería Técnica en Informática de Sistemas", texto: "2006-2009 (plan extinguido)." },
+    { titulo: "Máster Universitario en Formación del Profesorado", texto: "Especialidad de Tecnología, desde 2009-10." },
+    { titulo: "Máster Universitario en Ingeniería del Software para la Web", texto: "2009-2020." }
+  ],
+  quinquenios: [
+    { anio: "2007 – 2012", t: "Primer quinquenio", m: "Del 23 de mayo de 2007 al 18 de septiembre de 2012. Evaluación favorable." },
+    { anio: "2012 – 2017", t: "Segundo quinquenio", m: "Del 19 de septiembre de 2012 al 18 de septiembre de 2017. Evaluación favorable." },
+    { anio: "2017 – 2022", t: "Tercer quinquenio", m: "Del 19 de septiembre de 2017 al 18 de julio de 2022. Evaluación favorable." }
+  ],
   materias: ["Programación", "Bases de Datos", "Desarrollo del Software", "Algoritmia", "Inteligencia Artificial", "Agentes Inteligentes", "Tecnologías Web", "Cálculo Numérico", "Optimización", "Estadística Computacional", "Metodología de la Programación"],
   posgrado: [
     { titulo: "Máster en Formación del Profesorado", texto: "«Diseño de Prácticas y Uso de Software de Simulación para Tecnología», en la especialidad de Tecnología." },
