@@ -281,3 +281,4 @@ main > .cifras-banda:first-child, main > .ebt:first-child { margin-top: -8px; }
 @media (max-width: 1200px) and (min-width: 1021px) { .brand__uni { display: none; } }
 @media (max-width: 1020px) { .nav a.idioma { align-self: flex-start; margin: 8px 10px 10px; } }
 @media (min-width: 1021px) { .nav { flex-wrap: nowrap; } .nav a { padding-left: 8px; padding-right: 8px; white-space: nowrap; } .nav a.activo::after { left: 8px; right: 8px; } .topbar__inner { gap: 14px; } .brand__uni { padding-left: 14px; } }
+.hero .sub.cruce { margin-top: 10px; color: #fff; font-weight: 500; }

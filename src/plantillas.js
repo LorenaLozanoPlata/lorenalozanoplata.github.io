@@ -244,6 +244,7 @@ function generar(D, idioma) {
           <p class="eyebrow">${esc(P.cargo)} · UAH</p>
           <h1>Lorena <em>Lozano</em> Plata</h1>
           <p class="sub">${esc(P.lema)}.</p>
+          <p class="sub cruce">${t("En el cruce de dos mundos: el electromagnetismo y la ciencia de la computación, incluida la inteligencia artificial.", "Where two worlds meet: electromagnetics and computer science, including artificial intelligence.")}</p>
           <div class="acciones">
             <a class="btn btn--rojo" href="${R.investigacion}">${t("Investigación", "Research")} →</a>
             <a class="btn btn--linea" href="${R.publicaciones}">${t("Publicaciones", "Publications")}</a>
