@@ -50,6 +50,10 @@ const marca = (clase) => `
     </svg>`;
 
 // El inglés es el idioma principal (raíz de la web); el español cuelga de es/
+// Huella de estilos y script: cambia cuando cambian, así el navegador no usa una copia vieja
+const VERSION = require("crypto").createHash("sha1")
+  .update(["styles.css", "main.js"].map((f) => require("fs").readFileSync(require("path").join(__dirname, f))).join("")).digest("hex").slice(0, 8);
+
 function generar(D, idioma) {
   const EN = idioma === "en";
   const t = (es, en) => (EN ? en : es);
@@ -111,7 +115,7 @@ function generar(D, idioma) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="${rec}img/logo_mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${rec}styles.css">${ld}
+  <link rel="stylesheet" href="${rec}styles.css?v=${VERSION}">${ld}
 </head>
 <body>
   <a class="saltar" href="#main">${t("Ir al contenido", "Skip to content")}</a>
@@ -140,7 +144,7 @@ function generar(D, idioma) {
       <div><h4>${t("Enlaces", "Links")}</h4>${enlaceExt(P.grupo.url, t("Web del GEC", "GEC website"))}<br>${enlaceExt(pestana("detalle"), t("Portal científico de la UAH", "UAH research portal"))}<br>${enlaceExt(P.perfiles[1][1], "ORCID")}<br>${enlaceExt(P.perfiles.find((x) => x[0] === "LinkedIn")[1], "LinkedIn")}</div>
     </div>
   </footer>
-  <script src="${rec}main.js" defer></script>
+  <script src="${rec}main.js?v=${VERSION}" defer></script>
 </body>
 </html>
 `;
