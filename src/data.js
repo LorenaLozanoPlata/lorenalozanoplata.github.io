@@ -9,7 +9,7 @@ const persona = {
   area: "Ciencia de la Computación e Inteligencia Artificial",
   centro: "Escuela Politécnica Superior",
   url: "https://lorenalozano.github.io/web-lorena-lozano/", // dirección pública; cambiar si se publica en otra
-  lema: "Simulación electromagnética, trazado de rayos e inteligencia artificial para defensa y aeronáutica, espacio, automoción, telecomunicaciones, energía y medicina",
+  lema: "Antenas, propagación y sección radar: simulación electromagnética de alta frecuencia para aeronáutica y defensa, espacio, automoción, telecomunicaciones y medicina",
   correo: "lorena.lozano@uah.es",
   direccion: ["Departamento de Ciencias de la Computación", "Escuela Politécnica Superior, Universidad de Alcalá", "Campus Científico-Tecnológico, Ctra. Madrid-Barcelona, km 33,6", "28805 Alcalá de Henares (Madrid)"],
   grupo: { nombre: "Grupo de Electromagnetismo Computacional (GEC)", url: "https://lorenalozano.github.io/web-gec/" },
@@ -24,8 +24,8 @@ const persona = {
     ["LinkedIn", "https://www.linkedin.com/in/lorena-lozano-plata-b484b12a/"]
   ],
   bio: [
-    "Construyo herramientas de cálculo que resuelven problemas reales de ingeniería. Soy ingeniera de Telecomunicación y doctora por la Universidad de Alcalá, donde doy clase desde hace casi veinte años. Hoy soy Profesora Titular y subdirectora del Departamento de Ciencias de la Computación, e investigo en el Grupo de Electromagnetismo Computacional (GEC).",
-    "Llevo más de veinte años estudiando cómo simular, rápido y bien, lo que les pasa a las ondas electromagnéticas cuando se encuentran con objetos grandes y complejos: aviones, barcos, coches o aerogeneradores. Mi especialidad son los métodos de alta frecuencia y el trazado de rayos.",
+    "Soy ingeniera de Telecomunicación y doctora por la Universidad de Alcalá. Investigo en electromagnetismo computacional: antenas, propagación radioeléctrica y sección radar. Soy Profesora Titular y subdirectora del Departamento de Ciencias de la Computación, e investigo en el Grupo de Electromagnetismo Computacional (GEC).",
+    "Desde hace más de veinte años desarrollo métodos para simular, rápido y con precisión, cómo radia una antena montada en un avión, un barco o un coche, cómo se propaga la señal en ciudades e interiores y qué sección radar tiene un blanco complejo. Mi especialidad son los métodos de alta frecuencia (óptica física, GO/UTD) y el trazado de rayos.",
     "En 2010 cofundé newFASANT para llevar ese software al mercado. Altair la compró en 2019, su tecnología forma parte hoy del simulador Feko y seguimos colaborando con ellos. Ahora aplico la misma forma de trabajar a dos campos en los que puede marcar la diferencia: la guerra electrónica en el sector aeroespacial, como investigadora principal de la Cátedra ENIA IA3 con Indra, y la imagen médica por microondas, con el proyecto SELENE.",
     "Mismo método, problemas nuevos. Si trabajas en defensa, tecnología médica o simulación, me encantará hablar contigo."
   ]
@@ -33,12 +33,12 @@ const persona = {
 
 const lineas = [
   { titulo: "Trazado de rayos y métodos de alta frecuencia", texto: "Óptica física, GO/UTD y SBR para calcular la sección radar, las antenas embarcadas y los reflectores. Es el tema de mi tesis y el hilo de casi toda mi investigación: descartar pronto los rayos que no cuentan y reutilizar los cálculos que se repiten.", etiquetas: ["PO", "GO/UTD", "RCS", "Antenas embarcadas"] },
+  { titulo: "Propagación, canal radio y radar del automóvil", texto: "Simulación del canal radio en ciudades, en interiores y en enlaces por satélite, de las comunicaciones entre vehículos y con la infraestructura, y de los radares y sensores de ultrasonidos del coche.", etiquetas: ["V2X", "Radar FMCW", "Canal radio"] },
+  { titulo: "Antenas, radomos y aerogeneradores", texto: "Análisis de antenas junto con la estructura en la que van montadas, diseño de radomos y estudio de las interferencias que causan los parques eólicos en radares y radioenlaces.", etiquetas: ["Radomos", "Reflectores", "Efecto Doppler"] },
+  { titulo: "Métodos híbridos y computación paralela", texto: "Combinación de métodos rigurosos (MoM, MLFMA, CBFM) con métodos asintóticos, y paralelización de los algoritmos en ordenadores multiprocesador y GPU.", etiquetas: ["MLFMA", "CBFM", "HPC", "GPU"] },
   { titulo: "Inteligencia artificial aplicada al radar", texto: "Redes convolucionales para clasificar aeronaves con datos de sección radar e imágenes ISAR, y para estimar la dirección de llegada de varias señales con ruido. Los modelos se entrenan con datos sintéticos que generan las herramientas del grupo.", etiquetas: ["CNN", "ISAR", "DOA", "Datos sintéticos"] },
   { titulo: "Imagen médica por microondas (SELENE)", texto: "Línea nueva. Une la simulación electromagnética con el procesamiento del lenguaje natural, los grafos de conocimiento y los gemelos digitales para estudiar cuándo se puede detectar un tumor con microondas, con el sarcoma como caso de uso y la colaboración clínica del Hospital General Universitario Gregorio Marañón. Es el tema del proyecto SELENE, solicitado a la Agencia Estatal de Investigación en 2026.", etiquetas: ["Microondas", "Gemelo digital", "Grafos de conocimiento", "PLN"] },
-  { titulo: "Bases de datos para la simulación", texto: "Uso de bases de datos relacionales e índices espaciales (PostgreSQL y PostGIS) para guardar la geometría y acelerar el trazado de rayos y la integral de óptica física en ordenadores de sobremesa.", etiquetas: ["PostGIS", "Índices espaciales", "SQL"] },
-  { titulo: "Métodos híbridos y computación paralela", texto: "Combinación de métodos rigurosos (MoM, MLFMA, CBFM) con métodos asintóticos, y paralelización de los algoritmos en ordenadores multiprocesador y GPU.", etiquetas: ["MLFMA", "CBFM", "HPC", "GPU"] },
-  { titulo: "Propagación y radar del automóvil", texto: "Simulación del canal radio en ciudades e interiores, de las comunicaciones entre vehículos y con la infraestructura, y de los radares y sensores de ultrasonidos del coche.", etiquetas: ["V2X", "Radar FMCW", "Canal radio"] },
-  { titulo: "Antenas, radomos y aerogeneradores", texto: "Análisis de antenas junto con la estructura en la que van montadas, diseño de radomos y estudio de las interferencias que causan los parques eólicos en radares y radioenlaces.", etiquetas: ["Radomos", "Reflectores", "Efecto Doppler"] }
+  { titulo: "Aceleración del trazado de rayos con bases de datos espaciales", texto: "Uso de bases de datos relacionales e índices espaciales (PostgreSQL y PostGIS) para guardar la geometría y acelerar el trazado de rayos y la integral de óptica física en ordenadores de sobremesa.", etiquetas: ["PostGIS", "Índices espaciales", "SQL"] }
 ];
 
 // ---------- Trayectoria ----------
@@ -112,8 +112,8 @@ const contratosMiembro = [
   { portal: "proyectos/121462/detalle", titulo: "Cálculo de la propagación radio entre vehículos en la banda de 5,9 GHz", periodo: "2016 – 2017", financiador: "Advanced Automotive Antennas", referencia: "29/2016" },
   { portal: "proyectos/126879/detalle", titulo: "Medida de dos antenas en la banda de 28 GHz", periodo: "2016", financiador: "Inster", referencia: "70/2016" },
   { titulo: "Módulo newFASANT para el análisis de reflectarrays", periodo: "2016", financiador: "NASA Jet Propulsion Laboratory" },
-  { titulo: "Módulo newFASANT para el análisis de radomos y superficies selectivas en frecuencia", periodo: "2015 – 2018", financiador: "Advance System Laboratory (India)" },
-  { titulo: "Módulos GTD y GTD-PO para simular radares de automoción", periodo: "2013 – 2017", financiador: "Volvo Car" },
+  { titulo: "Módulo newFASANT para el análisis de radomos y superficies selectivas en frecuencia", periodo: "2015 – 2019", financiador: "Advance System Laboratory (India)" },
+  { titulo: "Actualización de los simuladores FASANT y Doppler para radares de automoción", periodo: "2013 – 2017", financiador: "Volvo Car" },
   { portal: "proyectos/125325/detalle", titulo: "Método de los momentos para el análisis de antenas en estructuras complejas", periodo: "2012 – 2013", financiador: "newFASANT", referencia: "96/2012" },
   { portal: "proyectos/125324/detalle", titulo: "Medidas de antena en campo cercano en régimen continuo y en régimen pulsado", periodo: "2012 – 2013", financiador: "newFASANT", referencia: "97/2012" },
   { titulo: "Electromagnetic simulations for aeronautical satellite communications channel model", periodo: "2011 – 2012", financiador: "Agencia Espacial Europea (ESA/ESTEC)" },
