@@ -27,7 +27,7 @@ const persona = {
     "Soy ingeniera de Telecomunicación y doctora por la Universidad de Alcalá. Investigo en electromagnetismo computacional: antenas, propagación radioeléctrica y sección radar. Soy Profesora Titular y subdirectora del Departamento de Ciencias de la Computación, e investigo en el Grupo de Electromagnetismo Computacional (GEC).",
     "Desde hace más de veinte años desarrollo métodos para simular, rápido y con precisión, cómo radia una antena montada en un avión, un barco o un coche, cómo se propaga la señal en ciudades e interiores y qué sección radar tiene un blanco complejo. Mi especialidad son los métodos de alta frecuencia (óptica física, GO/UTD) y el trazado de rayos.",
     "En 2010 cofundé newFASANT para llevar ese software al mercado. Altair la compró en 2019, su tecnología forma parte hoy del simulador Feko y seguimos colaborando con ellos. Ahora aplico la misma forma de trabajar a dos campos en los que puede marcar la diferencia: la guerra electrónica en el sector aeroespacial, como investigadora principal de la Cátedra ENIA IA3 con Indra, y la imagen médica por microondas, con el proyecto SELENE.",
-    "Mismo método, problemas nuevos. Si trabajas en defensa, tecnología médica o simulación, me encantará hablar contigo."
+    "Mismo método, problemas nuevos. Estoy abierta a colaborar con grupos de investigación y empresas de defensa, tecnología médica y simulación."
   ]
 };
 
@@ -125,7 +125,10 @@ const contratosMiembro = [
   { portal: "proyectos/125515/detalle", titulo: "Simulation of the Satellite to Indoor Propagation Channel at L and S Bands", periodo: "2009", financiador: "GMV Aerospace and Defence" },
   { portal: "proyectos/128379/detalle", titulo: "Estudio de medida de antena en cámara anecoica", periodo: "2009", financiador: "Acorde Technologies" },
   { portal: "proyectos/127921/detalle", titulo: "Formación en propagación radioeléctrica", periodo: "2009", financiador: "INECO" },
-  { titulo: "Simulación numérica de las interacciones entre antena y estructura con métodos asintóticos", periodo: "2007 – 2008", financiador: "EADS-CCR" },
+  { titulo: "Simulación numérica de las interacciones entre antena y estructura con métodos asintóticos", periodo: "2007 – 2008", financiador: "EADS-CCR" }
+];
+// Contratos de la etapa de becaria e investigadora en formación (antes del doctorado, 2006)
+const contratosFormacion = [
   { titulo: "Simulador de sección radar", periodo: "2005 – 2006", financiador: "INTA" },
   { titulo: "Técnicas híbridas de simulación de campos electromagnéticos para compatibilidad electromagnética", periodo: "2005 – 2007", financiador: "Tecnológica" },
   { titulo: "Licencias y soporte del código FASCRO", periodo: "2005 – 2006", financiador: "EADS Deutschland" },
@@ -395,4 +398,4 @@ const divulgacion = [
   { anio: "2020", t: "Xataka", m: "Citada en un reportaje sobre el papel de las matemáticas en los estudios de informática (24 de mayo de 2020)." }
 ];
 
-module.exports = { persona, lineas, formacion, puestos, estancias, reconocimientos, proyectosIP, proyectosMiembro, contratosIP, contratosMiembro, articulos, libros, preprints, congresos, ebt, clientesEBT, patente, docencia, tesis, cargos, coordinacion, representacion, editorial, comitesCongresos, agencias, tribunalesTesis, seleccion, divulgacion };
+module.exports = { persona, lineas, formacion, puestos, estancias, reconocimientos, proyectosIP, proyectosMiembro, contratosIP, contratosMiembro, contratosFormacion, articulos, libros, preprints, congresos, ebt, clientesEBT, patente, docencia, tesis, cargos, coordinacion, representacion, editorial, comitesCongresos, agencias, tribunalesTesis, seleccion, divulgacion };

@@ -17,7 +17,7 @@ module.exports = [
   ["Soy ingeniera de Telecomunicación y doctora…", "I am a Telecommunication Engineer with a PhD from the University of Alcalá (Spain). My research is in computational electromagnetics: antennas, radio propagation and radar cross section. I am an Associate Professor and Deputy Head of the Department of Computer Science, and I work in the Computational Electromagnetics Group (GEC)."],
   ["Desde hace más de veinte años desarrollo…", "For more than twenty years I have developed methods to simulate, quickly and accurately, how an antenna mounted on an aircraft, a ship or a car radiates, how the signal propagates in cities and indoors, and what radar cross section a complex target has. My speciality is high-frequency methods (physical optics, GO/UTD) and ray tracing."],
   ["En 2010 cofundé newFASANT para llevar…", "In 2010 I co-founded newFASANT to bring that software to market. Altair acquired the company in 2019, its technology is now part of the Feko simulator, and we still work with them. I am now taking the same approach to two fields where it can make a real difference: electronic warfare in aerospace, as a principal investigator of the ENIA IA3 Chair with Indra, and microwave medical imaging, with the SELENE project."],
-  ["Mismo método, problemas nuevos. Si…", "Same methodology, new problems. If you work in defence, medtech or simulation, I would be glad to hear from you."],
+  ["Mismo método, problemas nuevos. Estoy abierta…", "Same methodology, new problems. I am open to collaboration with research groups and companies in defence, medical technology and simulation."],
 
   // Líneas
   ["Trazado de rayos y métodos de alta frecuencia", "Ray tracing and high-frequency methods"],

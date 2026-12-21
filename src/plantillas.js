@@ -67,7 +67,7 @@ function generar(D, idioma) {
   const P = D.persona;
   const URL_SITIO = P.url.endsWith("/") ? P.url : P.url + "/";
   const nProy = D.proyectosIP.length + D.proyectosMiembro.length;
-  const nContr = D.contratosIP.length + D.contratosMiembro.length;
+  const nContr = D.contratosIP.length + D.contratosMiembro.length + D.contratosFormacion.length;
 
   // clave, dirección en español, dirección en inglés, menú, antetítulo, título y entradilla
   const S = [
@@ -322,7 +322,8 @@ function generar(D, idioma) {
     [t("Clientes internacionales de newFASANT", "International clients of newFASANT"), `<div class="tabla-caja"><table class="tabla"><thead><tr>${t(["Cliente", "País", "Trabajo", "Periodo"], ["Client", "Country", "Work", "Period"]).map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${D.clientesEBT.map((c) => `<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td class="per">${esc(c[3])}</td></tr>`).join("")}</tbody></table></div>`],
     [t("Patente", "Patent"), `<div class="card hito"><h3>${esc(X.titulo)}</h3><p>${esc(X.numero)}, ${t("concedida el", "granted on")} ${esc(X.concedida)}. ${t("Inventores", "Inventors")}: ${esc(X.inventores)}. ${t("Titular", "Assignee")}: ${esc(X.titular)}. ${esc(X.licencia)}. ${enlaceExt(X.url, t("Ver la patente", "View the patent"))}</p></div>`],
     [t("Contratos como investigadora principal", "Contracts as principal investigator"), listaProyectos(D.contratosIP), D.contratosIP.length],
-    [t("Contratos como miembro del equipo", "Contracts as team member"), listaProyectos(D.contratosMiembro), D.contratosMiembro.length]
+    [t("Contratos como miembro del equipo", "Contracts as team member"), listaProyectos(D.contratosMiembro), D.contratosMiembro.length],
+    [t("Como becaria e investigadora en formación (1999-2006)", "As a research fellow and early-stage researcher (1999-2006)"), listaProyectos(D.contratosFormacion), D.contratosFormacion.length]
   ])}${masPortal("financiacion", "Fechas, entidades y equipos de cada contrato, en la pestaña de financiación del", "Dates, partners and teams for each contract are in the funding tab of the")}</div>`, t(`Transferencia de ${P.nombre}: cofundadora de newFASANT, adquirida por Altair en 2019, patente estadounidense y contratos con ESA, Volvo, NASA JPL o Acciona.`, `Technology transfer by ${P.nombre}: co-founder of newFASANT, acquired by Altair in 2019, a US patent and contracts with ESA, Volvo, NASA JPL and Acciona.`));
 
   const C = D.docencia;
