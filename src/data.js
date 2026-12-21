@@ -44,8 +44,8 @@ const lineas = [
 // ---------- Trayectoria ----------
 const formacion = [
   { anio: "2006", t: "Doctora por la Universidad de Alcalá", m: "Sobresaliente cum laude. Tesis: «Desarrollo de técnicas de aceleración de trazados de rayos para la reducción del coste computacional asociado al análisis de la sección radar utilizando óptica física». Directores: Francisco Sáez de Adana y Óscar Gutiérrez." },
-  { anio: "", t: "Ingeniera de Telecomunicación", m: "Universidad de Alcalá" },
-  { anio: "", t: "Ingeniera Técnica de Telecomunicación, especialidad en Sistemas de Telecomunicación", m: "Universidad de Alcalá" }
+  { anio: "2002", t: "Ingeniera de Telecomunicación", m: "Universidad de Alcalá" },
+  { anio: "2000", t: "Ingeniera Técnica de Telecomunicación, especialidad en Sistemas de Telecomunicación", m: "Universidad de Alcalá" }
 ];
 const puestos = [
   { anio: "2018 –", t: "Profesora Titular de Universidad", m: "Departamento de Ciencias de la Computación, Universidad de Alcalá. Desde el 20 de julio de 2018." },
