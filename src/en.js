@@ -8,7 +8,7 @@ module.exports = [
   ["Ciencias de la Computación", "Computer Science"],
   ["Ciencia de la Computación e Inteligencia Artificial", "Computer Science and Artificial Intelligence"],
   ["Escuela Politécnica Superior", "Polytechnic School"],
-  ["Simulación electromagnética, trazado…", "Electromagnetic simulation, ray tracing and artificial intelligence for radar, antennas, vehicle communications, electronic warfare and medical imaging"],
+  ["Simulación electromagnética, trazado…", "Electromagnetic simulation, ray tracing and artificial intelligence for defence and aeronautics, space, automotive, telecommunications, energy and medicine"],
   ["Departamento de Ciencias de la Computación", "Department of Computer Science"],
   ["Escuela Politécnica Superior, Universidad de Alcalá", "Escuela Politécnica Superior, University of Alcalá"],
   ["28805 Alcalá de Henares (Madrid)", "28805 Alcalá de Henares (Madrid), Spain"],

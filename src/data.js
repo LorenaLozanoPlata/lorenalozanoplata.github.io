@@ -9,7 +9,7 @@ const persona = {
   area: "Ciencia de la Computación e Inteligencia Artificial",
   centro: "Escuela Politécnica Superior",
   url: "https://lorenalozano.github.io/web-lorena-lozano/", // dirección pública; cambiar si se publica en otra
-  lema: "Simulación electromagnética, trazado de rayos e inteligencia artificial para radar, antenas, comunicaciones de vehículos, guerra electrónica e imagen médica",
+  lema: "Simulación electromagnética, trazado de rayos e inteligencia artificial para defensa y aeronáutica, espacio, automoción, telecomunicaciones, energía y medicina",
   correo: "lorena.lozano@uah.es",
   direccion: ["Departamento de Ciencias de la Computación", "Escuela Politécnica Superior, Universidad de Alcalá", "Campus Científico-Tecnológico, Ctra. Madrid-Barcelona, km 33,6", "28805 Alcalá de Henares (Madrid)"],
   grupo: { nombre: "Grupo de Electromagnetismo Computacional (GEC)", url: "https://lorenalozano.github.io/web-gec/" },
