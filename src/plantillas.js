@@ -131,12 +131,13 @@ function generar(D, idioma) {
   <section class="hero${hero.clase ? " " + hero.clase : ""}">${hero.html}</section>
 
   <main id="main">${cuerpo}</main>
+  <a class="arriba" href="#" aria-label="${t("Volver arriba", "Back to top")}" title="${t("Volver arriba", "Back to top")}">↑</a>
 
   <footer class="footer">
     <div class="footer__inner">
       <div class="pie-marca">${marca("")}<div><strong>${esc(P.nombre)}</strong><br>${esc(P.cargo)}<br>${esc(P.universidad)}</div></div>
       <div><h4>${t("Contacto", "Contact")}</h4><a href="mailto:${esc(P.correo)}">${esc(P.correo)}</a><br>${esc(P.direccion[1])}<br>${esc(P.direccion[3])}</div>
-      <div><h4>${t("Enlaces", "Links")}</h4>${enlaceExt(P.grupo.url, t("Web del GEC", "GEC website"))}<br>${enlaceExt(pestana("detalle"), t("Portal científico de la UAH", "UAH research portal"))}<br>${enlaceExt(P.perfiles[1][1], "ORCID")}</div>
+      <div><h4>${t("Enlaces", "Links")}</h4>${enlaceExt(P.grupo.url, t("Web del GEC", "GEC website"))}<br>${enlaceExt(pestana("detalle"), t("Portal científico de la UAH", "UAH research portal"))}<br>${enlaceExt(P.perfiles[1][1], "ORCID")}<br>${enlaceExt(P.perfiles.find((x) => x[0] === "LinkedIn")[1], "LinkedIn")}</div>
     </div>
   </footer>
   <script src="${rec}main.js" defer></script>
@@ -248,6 +249,7 @@ function generar(D, idioma) {
           <div class="acciones">
             <a class="btn btn--rojo" href="${R.investigacion}">${t("Investigación", "Research")} →</a>
             <a class="btn btn--linea" href="${R.publicaciones}">${t("Publicaciones", "Publications")}</a>
+            <a class="btn btn--linea" href="${R.contacto}">${t("Contacto", "Contact")}</a>
           </div>
         </div>
         ${HAY_FOTO ? `<img class="retrato" src="${t("../", "")}img/foto.jpg" alt="Lorena Lozano Plata" width="340" height="340">` : marca("marca-grande")}
@@ -266,7 +268,7 @@ function generar(D, idioma) {
           </dl>
         </section>
         <section class="bloque">${sec(2, t("Méritos por apartados", "At a glance"))}
-          <div class="grid">${indice.map(([r, n, x, y]) => `<a class="card indice" href="${r}"><span class="num">${n}</span><h3>${esc(x)}</h3><p>${esc(y)}</p></a>`).join("")}</div>
+          <div class="grid grid--4">${indice.map(([r, n, x, y]) => `<a class="card indice" href="${r}"><span class="num">${n}</span><h3>${esc(x)}</h3><p>${esc(y)}</p></a>`).join("")}</div>
         </section>
       </div>
       ${bloqueEBT()}
@@ -275,7 +277,11 @@ function generar(D, idioma) {
           ${listaPublicaciones(D.articulos.slice(0, 3))}
           <p><a class="mono" href="${R.publicaciones}">${t("Ver todas las publicaciones", "See all publications")} →</a></p>
         </section>
-      </div>`
+      </div>
+      <section class="llamada"><div class="wrap llamada__inner">
+        <div><h2>${t("¿Hablamos?", "Let's talk")}</h2><p>${t("Colaboraciones, contratos con empresas, tesis doctorales y trabajos de fin de grado o de máster.", "Research collaborations, industry contracts, PhD supervision and student projects.")}</p></div>
+        <div class="acciones"><a class="btn btn--rojo" href="mailto:${esc(P.correo)}">${t("Escríbeme", "Email me")}</a>${enlaceExt(P.perfiles.find((x) => x[0] === "LinkedIn")[1], "LinkedIn").replace("<a ", '<a class="btn btn--linea" ')}</div>
+      </div></section>`
   }), { prioridad: EN ? "1.0" : "0.9" });
 
   paginaSeccion("trayectoria", `<div class="wrap">${bloques([
@@ -294,6 +300,7 @@ function generar(D, idioma) {
 
   const anclas = t(["articulos", "libros", "preprints", "congresos"], ["articles", "books", "preprints", "conferences"]);
   paginaSeccion("publicaciones", `<div class="wrap">
+    <div class="buscador"><label for="buscar">${t("Buscar en publicaciones", "Search publications")}</label><input id="buscar" type="search" placeholder="${t("Título, coautor, revista o año", "Title, co-author, journal or year")}" autocomplete="off"><span class="buscador__n" aria-live="polite"></span></div>
     <nav class="indice-pagina" aria-label="${t("En esta página", "On this page")}">${t(["Artículos", "Libro y capítulos", "Preprints", "Congresos"], ["Articles", "Book and chapters", "Preprints", "Conferences"]).map((x, i) => `<a href="#${anclas[i]}">${x}</a>`).join("")}</nav>
     ${bloques([
       [t("Artículos en revistas", "Journal articles"), filtros("pubs", D.articulos) + listaPublicaciones(D.articulos, "pubs"), D.articulos.length, anclas[0]],
@@ -345,7 +352,7 @@ function generar(D, idioma) {
       <div class="card"><h3>${t("Correo", "Email")}</h3><p class="grande"><a href="mailto:${esc(P.correo)}">${esc(P.correo)}</a></p></div>
       <div class="card"><h3>${t("Dirección", "Address")}</h3><address>${P.direccion.map(esc).join("<br>")}</address></div>
     </div></section>
-    <section class="bloque">${sec(1, t("Perfiles académicos", "Academic profiles"))}<ul class="clientes" style="margin-top:0">${perfiles.map((x) => `<li>${x}</li>`).join("")}</ul></section></div>`,
+    <section class="bloque">${sec(1, t("Perfiles en línea", "Online profiles"))}<div class="perfiles-botones">${perfiles.join("")}</div></section></div>`,
     t(`Contacto de ${P.nombre}: ${P.correo}. ${P.direccion[1]}.`, `Contact ${P.nombre}: ${P.correo}. ${P.direccion[1]}.`));
 
   // 404: una sola, en el idioma principal (rutas absolutas: GitHub Pages la sirve en cualquier dirección)

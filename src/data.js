@@ -20,11 +20,12 @@ const persona = {
     ["Google Scholar", "https://scholar.google.com/citations?user=3CMD69MAAAAJ"],
     ["Scopus", "https://www.scopus.com/authid/detail.url?authorId=7007164964"],
     ["Web of Science", "https://www.webofscience.com/wos/author/record/L-5333-2015"],
-    ["Dialnet", "https://dialnet.unirioja.es/servlet/autor?codigo=4828099"]
+    ["Dialnet", "https://dialnet.unirioja.es/servlet/autor?codigo=4828099"],
+    ["LinkedIn", "https://www.linkedin.com/in/lorena-lozano-plata-b484b12a/"]
   ],
   bio: [
     "Construyo herramientas de cálculo que resuelven problemas reales de ingeniería. Soy ingeniera de Telecomunicación y doctora por la Universidad de Alcalá, donde doy clase desde hace casi veinte años. Hoy soy Profesora Titular y subdirectora del Departamento de Ciencias de la Computación, e investigo en el Grupo de Electromagnetismo Computacional (GEC).",
-    "Llevo más de veinte años estudiando cómo simular, rápido y bien, lo que les pasa a las ondas electromagnéticas cuando se encuentran con objetos grandes y complejos: aviones, barcos, coches o aerogeneradores. Mi especialidad son los métodos de alta frecuencia y el trazado de rayos. Mi trabajo está en el cruce de dos mundos: el electromagnetismo y la ciencia de la computación, incluida la inteligencia artificial.",
+    "Llevo más de veinte años estudiando cómo simular, rápido y bien, lo que les pasa a las ondas electromagnéticas cuando se encuentran con objetos grandes y complejos: aviones, barcos, coches o aerogeneradores. Mi especialidad son los métodos de alta frecuencia y el trazado de rayos.",
     "En 2010 cofundé newFASANT para llevar ese software al mercado. Altair la compró en 2019, su tecnología forma parte hoy del simulador Feko y seguimos colaborando con ellos. Ahora aplico la misma forma de trabajar a dos campos en los que puede marcar la diferencia: la guerra electrónica en el sector aeroespacial, como investigadora principal de la Cátedra ENIA IA3 con Indra, y la imagen médica por microondas, con el proyecto SELENE.",
     "Mismo método, problemas nuevos. Si trabajas en defensa, tecnología médica o simulación, me encantará hablar contigo."
   ]
@@ -290,7 +291,7 @@ const patente = {
 
 // ---------- Docencia ----------
 const docencia = {
-  resumen: "Doy clase en la Universidad de Alcalá desde hace más de dieciocho años a tiempo completo, en siete titulaciones de grado y máster, sobre todo en Informática y Telecomunicación.",
+  resumen: "Doy clase en la Universidad de Alcalá desde hace casi veinte años, en siete titulaciones de grado y máster, sobre todo en Informática y Telecomunicación.",
   cifras: [["2.787", "horas impartidas"], ["7", "titulaciones"], ["12", "proyectos de innovación"], ["3", "quinquenios"]],
   materias: ["Programación", "Bases de Datos", "Desarrollo del Software", "Algoritmia", "Inteligencia Artificial", "Agentes Inteligentes", "Tecnologías Web", "Cálculo Numérico", "Optimización", "Estadística Computacional", "Metodología de la Programación"],
   posgrado: [
