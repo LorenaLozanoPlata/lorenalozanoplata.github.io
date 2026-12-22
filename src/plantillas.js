@@ -260,7 +260,7 @@ function generar(D, idioma) {
       </div>`
     },
     cuerpo: `
-      <section class="cifras-banda"><div class="wrap">${[["3", t("sexenios de investigación", "six-year research periods")], [D.articulos.length, t("artículos en revistas", "journal articles")], [D.proyectosIP.length, t("proyectos como IP", "projects as PI")], [nContr, t("contratos con empresas", "industry contracts")]].map(([v, x]) => `<div class="c"><strong>${v}</strong><span>${x}</span></div>`).join("")}</div></section>
+      <section class="cifras-banda"><div class="wrap">${[["3", t("sexenios de investigación", "six-year research periods"), R.trayectoria + "#bloque-reconocimientos"], [D.articulos.length, t("artículos en revistas", "journal articles"), R.publicaciones + t("#articulos", "#articles")], [D.proyectosIP.length, t("proyectos como IP", "projects as PI"), R.investigacion + "#bloque-proyectos-ip"], [nContr, t("contratos con empresas", "industry contracts"), R.transferencia + "#bloque-contratos"]].map(([v, x, h]) => `<a class="c" href="${h}"><strong>${v}</strong><span>${x}</span></a>`).join("")}</div></section>
       <div class="wrap">
         <section class="bloque">${sec(1, t("Perfil", "Profile"))}
           <p class="lead">${esc(P.bio[0])}</p>
@@ -292,12 +292,12 @@ function generar(D, idioma) {
     [t("Puestos", "Positions"), listaHitos(D.puestos)],
     [t("Formación", "Education"), listaHitos(D.formacion)],
     [t("Estancia de investigación", "Research stay"), listaHitos(D.estancias)],
-    [t("Reconocimientos", "Recognition"), tarjetas(D.reconocimientos)]
+    [t("Reconocimientos", "Recognition"), tarjetas(D.reconocimientos), undefined, "bloque-reconocimientos"]
   ])}</div>`, t(`Trayectoria de ${P.nombre}: doctora por la Universidad de Alcalá, profesora titular desde 2018, tres sexenios de investigación y estancia en Arizona State University.`, `Academic career of ${P.nombre}: PhD from the University of Alcalá, Associate Professor since 2018, and research stay at Arizona State University.`));
 
   paginaSeccion("investigacion", `<div class="wrap">${bloques([
     [t("Líneas de investigación", "Research lines"), `<div class="grid">${D.lineas.map((l, i) => `<div class="card linea"><span class="num">${dos(i + 1)}</span><h3>${esc(l.titulo)}</h3><p>${esc(l.texto)}</p><div class="tags">${l.etiquetas.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</div></div>`).join("")}</div>`],
-    [t("Proyectos como investigadora principal", "Projects as principal investigator"), listaProyectos(D.proyectosIP), D.proyectosIP.length],
+    [t("Proyectos como investigadora principal", "Projects as principal investigator"), listaProyectos(D.proyectosIP), D.proyectosIP.length, "bloque-proyectos-ip"],
     [t("Proyectos como miembro del equipo", "Projects as team member"), listaProyectos(D.proyectosMiembro), D.proyectosMiembro.length]
   ])}${masPortal("financiacion", "Fechas, convocatorias y equipos de cada proyecto, en la pestaña de financiación del", "Dates, calls and teams for each project are in the funding tab of the")}<p class="meta">${t("Los contratos con empresas están en", "Contracts with industry are listed under")} <a href="../${R.transferencia}">${t("Transferencia", "Technology transfer")}</a>.</p></div>`,
     t(`Líneas de investigación y proyectos competitivos de ${P.nombre}: trazado de rayos, sección radar, inteligencia artificial, Cátedra ENIA IA3 con Indra y SIMUVIAL.`, `Research lines and competitive projects of ${P.nombre}: ray tracing, radar cross section, artificial intelligence, and the ENIA IA3 Chair with Indra.`));
@@ -321,7 +321,7 @@ function generar(D, idioma) {
   paginaSeccion("transferencia", bloqueEBT(true) + `<div class="wrap">${bloques([
     [t("Clientes internacionales de newFASANT", "International clients of newFASANT"), `<div class="tabla-caja"><table class="tabla"><thead><tr>${t(["Cliente", "País", "Trabajo", "Periodo"], ["Client", "Country", "Work", "Period"]).map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${D.clientesEBT.map((c) => `<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td class="per">${esc(c[3])}</td></tr>`).join("")}</tbody></table></div>`],
     [t("Patente", "Patent"), `<div class="card hito"><h3>${esc(X.titulo)}</h3><p>${esc(X.numero)}, ${t("concedida el", "granted on")} ${esc(X.concedida)}. ${t("Inventores", "Inventors")}: ${esc(X.inventores)}. ${t("Titular", "Assignee")}: ${esc(X.titular)}. ${esc(X.licencia)}. ${enlaceExt(X.url, t("Ver la patente", "View the patent"))}</p></div>`],
-    [t("Contratos como investigadora principal", "Contracts as principal investigator"), listaProyectos(D.contratosIP), D.contratosIP.length],
+    [t("Contratos como investigadora principal", "Contracts as principal investigator"), listaProyectos(D.contratosIP), D.contratosIP.length, "bloque-contratos"],
     [t("Contratos como miembro del equipo", "Contracts as team member"), listaProyectos(D.contratosMiembro), D.contratosMiembro.length],
     [t("Como becaria e investigadora en formación (1999-2006)", "As a research fellow and early-stage researcher (1999-2006)"), listaProyectos(D.contratosFormacion), D.contratosFormacion.length]
   ])}${masPortal("financiacion", "Fechas, entidades y equipos de cada contrato, en la pestaña de financiación del", "Dates, partners and teams for each contract are in the funding tab of the")}</div>`, t(`Transferencia de ${P.nombre}: cofundadora de newFASANT, adquirida por Altair en 2019, patente estadounidense y contratos con ESA, Volvo, NASA JPL o Acciona.`, `Technology transfer by ${P.nombre}: co-founder of newFASANT, acquired by Altair in 2019, a US patent and contracts with ESA, Volvo, NASA JPL and Acciona.`));

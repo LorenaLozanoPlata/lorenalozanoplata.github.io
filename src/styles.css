@@ -351,3 +351,10 @@ main > .llamada:last-child { border-bottom: none; }
 .cifras-banda a.c:hover strong, .cifras-banda a.c:focus-visible strong { color: #3fd1c4; }
 .cifras-banda a.c:hover span { color: #fff; }
 .bloque[id] { scroll-margin-top: 90px; }
+
+/* Cifras enlazables sobre fondo claro (portada y Docencia) */
+.cifras-banda a.c:hover strong, .cifras-banda a.c:focus-visible strong { color: var(--rojo); }
+.cifras-banda a.c:hover span, .cifras-banda a.c:focus-visible span { color: var(--texto); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cifras-banda a.c:hover strong { color: #3fd1c4; }
+}
