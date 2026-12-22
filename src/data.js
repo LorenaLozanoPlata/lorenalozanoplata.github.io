@@ -9,7 +9,7 @@ const persona = {
   area: "Ciencia de la Computación e Inteligencia Artificial",
   centro: "Escuela Politécnica Superior",
   url: "https://lorenalozano.github.io/web-lorena-lozano/", // dirección pública; cambiar si se publica en otra
-  lema: "Antenas, propagación y sección radar: simulación electromagnética de alta frecuencia para aeronáutica y defensa, espacio, automoción, telecomunicaciones y medicina",
+  lema: "Simulación electromagnética, trazado de rayos e inteligencia artificial para defensa y aeronáutica, espacio, automoción, telecomunicaciones, energía y medicina",
   correo: "lorena.lozano@uah.es",
   direccion: ["Departamento de Ciencias de la Computación", "Escuela Politécnica Superior, Universidad de Alcalá", "Campus Científico-Tecnológico, Ctra. Madrid-Barcelona, km 33,6", "28805 Alcalá de Henares (Madrid)"],
   grupo: { nombre: "Grupo de Electromagnetismo Computacional (GEC)", url: "https://lorenalozano.github.io/web-gec/" },
@@ -24,10 +24,10 @@ const persona = {
     ["LinkedIn", "https://www.linkedin.com/in/lorena-lozano-plata-b484b12a/"]
   ],
   bio: [
-    "Soy ingeniera de Telecomunicación y doctora por la Universidad de Alcalá. Investigo en electromagnetismo computacional: antenas, propagación radioeléctrica y sección radar. Soy Profesora Titular y subdirectora del Departamento de Ciencias de la Computación, e investigo en el Grupo de Electromagnetismo Computacional (GEC).",
-    "Desde hace más de veinte años desarrollo métodos para simular, rápido y con precisión, cómo radia una antena montada en un avión, un barco o un coche, cómo se propaga la señal en ciudades e interiores y qué sección radar tiene un blanco complejo. Mi especialidad son los métodos de alta frecuencia (óptica física, GO/UTD) y el trazado de rayos.",
+    "Construyo herramientas de cálculo que resuelven problemas reales de ingeniería. Soy ingeniera de Telecomunicación y doctora por la Universidad de Alcalá, donde doy clase desde hace casi veinte años. Hoy soy Profesora Titular y subdirectora del Departamento de Ciencias de la Computación, e investigo en el Grupo de Electromagnetismo Computacional (GEC).",
+    "Llevo más de veinte años estudiando cómo simular, rápido y bien, lo que les pasa a las ondas electromagnéticas cuando se encuentran con objetos grandes y complejos: aviones, barcos, coches o aerogeneradores. Mi especialidad son los métodos de alta frecuencia y el trazado de rayos.",
     "En 2010 cofundé newFASANT para llevar ese software al mercado. Altair la compró en 2019, su tecnología forma parte hoy del simulador Feko y seguimos colaborando con ellos. Ahora aplico la misma forma de trabajar a dos campos en los que puede marcar la diferencia: la guerra electrónica en el sector aeroespacial, como investigadora principal de la Cátedra ENIA IA3 con Indra, y la imagen médica por microondas, con el proyecto SELENE.",
-    "Mismo método, problemas nuevos. Estoy abierta a colaborar con grupos de investigación y empresas de defensa, tecnología médica y simulación."
+    "Mismo método, problemas nuevos. Si trabajas en defensa, tecnología médica o simulación, me encantará hablar contigo."
   ]
 };
 
