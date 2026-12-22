@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lorenalozano.github.io/web-lorena-lozano/sitemap.xml
+Sitemap: https://lorenalozanoplata.github.io/sitemap.xml

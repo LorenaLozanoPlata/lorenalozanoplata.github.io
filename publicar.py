@@ -13,7 +13,7 @@ import os
 import subprocess
 import sys
 
-REPO = "lorenalozano/web-lorena-lozano"
+REPO = "LorenaLozanoPlata/lorenalozanoplata.github.io"
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 IGNORAR_DIRS = {".git", "node_modules", "__pycache__"}
 IGNORAR_ARCHIVOS = {".DS_Store"}
