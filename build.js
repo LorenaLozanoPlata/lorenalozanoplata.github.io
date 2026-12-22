@@ -26,10 +26,31 @@ for (const p of paginas) {
 }
 
 // Archivos estáticos
-for (const f of ["styles.css", "main.js"]) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
+for (const f of ["styles.css", "main.js", "fonts.css"]) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
+fs.cpSync(path.join(SRC, "fonts"), path.join(OUT, "fonts"), { recursive: true });
 fs.cpSync(path.join(SRC, "img"), path.join(OUT, "img"), { recursive: true });
 if (fs.existsSync(path.join(SRC, "CNAME"))) fs.copyFileSync(path.join(SRC, "CNAME"), path.join(OUT, "CNAME"));
 fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
+
+// CV en PDF (inglés y español): se imprime con Google Chrome si está instalado; si no, se usan los de src/cv/
+const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CV = path.join(SRC, "cv");
+fs.mkdirSync(CV, { recursive: true });
+if (fs.existsSync(CHROME) && !process.argv.includes("--sin-cv")) {
+  const { cvHTML } = require("./src/cv.js");
+  const { execFileSync } = require("child_process");
+  const datosEN = traducir(D, pares, () => {});
+  for (const [idioma, datos] of [["en", datosEN], ["es", D]]) {
+    const tmp = path.join(OUT, `cv-${idioma}.tmp.html`);
+    fs.writeFileSync(tmp, cvHTML(datos, idioma, OUT));
+    try {
+      execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=3000",
+        `--print-to-pdf=${path.join(CV, `lorena-lozano-plata-cv-${idioma}.pdf`)}`, "file://" + tmp], { stdio: "ignore", timeout: 60000 });
+    } catch (e) { console.warn(`Aviso: no se pudo generar el CV en ${idioma}; se usa el anterior.`); }
+    fs.rmSync(tmp, { force: true });
+  }
+}
+fs.cpSync(CV, path.join(OUT, "cv"), { recursive: true });
 
 // sitemap.xml y robots.txt
 const hoy = new Date().toISOString().slice(0, 10);

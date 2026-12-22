@@ -49,8 +49,9 @@ const formacion = [
 ];
 const puestos = [
   { anio: "2018 –", t: "Profesora Titular de Universidad", m: "Departamento de Ciencias de la Computación, Universidad de Alcalá. Desde el 20 de julio de 2018." },
-  { anio: "2007 – 2018", t: "Profesora Titular de Universidad interina", m: "Departamento de Ciencias de la Computación, Universidad de Alcalá. Antes, profesora asociada." },
-  { anio: "2000 – 2007", t: "Becaria e investigadora contratada", m: "Universidad de Alcalá, en proyectos y contratos de electromagnetismo computacional." }
+  { anio: "2007 – 2018", t: "Profesora Titular de Universidad interina", m: "Departamento de Ciencias de la Computación, Universidad de Alcalá. Desde el 13 de octubre de 2007." },
+  { anio: "2007", t: "Profesora asociada", m: "Departamento de Ciencias de la Computación, Universidad de Alcalá. Del 23 de mayo al 30 de junio de 2007." },
+  { anio: "1999 – 2007", t: "Becaria e investigadora contratada", m: "Universidad de Alcalá, en proyectos y contratos de electromagnetismo computacional." }
 ];
 const estancias = [
   { anio: "2004", t: "Arizona State University (EE. UU.), Faculty Research Associate", m: "Seis meses, del 31 de mayo al 30 de noviembre, en el grupo del Prof. Rodolfo E. Díaz (Departamento de Ingeniería Eléctrica). De ese trabajo salió una patente estadounidense." }
@@ -289,8 +290,23 @@ const patente = {
   numero: "US 7,889,148 B2", concedida: "15 de febrero de 2011",
   inventores: "R. Diaz, J. Peebles, R. LeBaron, Z. Zhang, L. Lozano-Plata",
   titular: "Arizona Board of Regents (Arizona State University)", licencia: "Licenciada a MWI Laboratories",
-  url: "https://patents.google.com/patent/US7889148B2/en"
+  url: "https://patents.google.com/patent/US7889148B2/en",
+  citas: "Citada por 173 patentes posteriores en Google Patents, la mayoría de AT&T, y también de ASU, CSIRO y Fujitsu"
 };
+
+// ---------- Novedades (portada): de la más reciente a la más antigua; conviene dejar 4 o 5 ----------
+const novedades = [
+  { fecha: "2026", t: "Proyecto SELENE", m: "Solicitado a la Agencia Estatal de Investigación: imagen médica por microondas, con el Hospital General Universitario Gregorio Marañón.", enlace: "investigacion/" },
+  { fecha: "2026", t: "Tesis doctoral de David Cabornero", m: "Sobresaliente cum laude, codirigida con Iván González: métodos de alta frecuencia acelerados con bases de datos.", enlace: "liderazgo/" },
+  { fecha: "2026", t: "Clasificación de aeronaves con redes neuronales", m: "Artículo en IEEE Transactions on Aerospace and Electronic Systems y dos comunicaciones en EuCAP 2026.", enlace: "publicaciones/" },
+  { fecha: "2026", t: "Subdirectora del Departamento", m: "Desde el 10 de mayo de 2026, en el Departamento de Ciencias de la Computación de la Universidad de Alcalá.", enlace: "liderazgo/" },
+  { fecha: "2025", t: "Jornada de Divulgación de la Cátedra IA3", m: "Organizada el 31 de octubre de 2025 en la Universidad de Alcalá, con Indra.", enlace: "evaluacion/" }
+];
+
+// ---------- Indicadores de impacto (Google Scholar) ----------
+// Actualizar a mano: copiar las cifras del perfil de Google Scholar y la fecha de consulta.
+const impacto = { fecha: "22 de diciembre de 2026", citas: "628", citasRecientes: "145", desde: "2021", h: "11", i10: "14",
+  url: "https://scholar.google.com/citations?user=3CMD69MAAAAJ" };
 
 // ---------- Docencia ----------
 const docencia = {
@@ -402,7 +418,7 @@ const representacion = [
 // ---------- Evaluación y divulgación ----------
 const editorial = [
   { anio: "2021 – 2022", t: "Editora invitada de Electronics (MDPI)", m: "Número especial «High-Performance Antenna Design and Applications», con Iván González. Siete artículos publicados.", url: "https://www.mdpi.com/journal/electronics/special_issues/high_performance_antenna", enlace: "Ver el número especial" },
-  { anio: "2011 –", t: "Comité Científico y Comité Editorial de TecnoLógicas", m: "Instituto Tecnológico Metropolitano de Medellín (Colombia)." },
+  { anio: "2011 –", t: "Comité Científico de TecnoLógicas", m: "Instituto Tecnológico Metropolitano de Medellín (Colombia)." },
   { anio: "2009 –", t: "Revisora de revistas internacionales", m: "Unas 31 revisiones: IEEE Transactions on Antennas and Propagation, IEEE Antennas and Wireless Propagation Letters, IEEE Antennas and Propagation Magazine, Progress In Electromagnetics Research, ACES Journal, International Journal of Antennas and Propagation y Electronics Letters." }
 ];
 const comitesCongresos = [
@@ -437,4 +453,4 @@ const divulgacion = [
   { anio: "2020", t: "Xataka", m: "Citada en un reportaje sobre el papel de las matemáticas en los estudios de informática (24 de mayo de 2020)." }
 ];
 
-module.exports = { persona, lineas, formacion, puestos, estancias, reconocimientos, proyectosIP, proyectosMiembro, contratosIP, contratosMiembro, contratosFormacion, articulos, libros, preprints, congresos, ebt, clientesEBT, patente, docencia, tesis, cargos, coordinacion, representacion, editorial, comitesCongresos, agencias, tribunalesTesis, seleccion, divulgacion };
+module.exports = { persona, lineas, formacion, puestos, estancias, reconocimientos, proyectosIP, proyectosMiembro, contratosIP, contratosMiembro, contratosFormacion, articulos, libros, preprints, congresos, ebt, clientesEBT, patente, impacto, novedades, docencia, tesis, cargos, coordinacion, representacion, editorial, comitesCongresos, agencias, tribunalesTesis, seleccion, divulgacion };

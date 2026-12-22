@@ -51,8 +51,10 @@ const marca = (clase) => `
 
 // El inglés es el idioma principal (raíz de la web); el español cuelga de es/
 // Huella de estilos y script: cambia cuando cambian, así el navegador no usa una copia vieja
+// Mes de la última generación de la web, para el pie de página
+const ACTUALIZADO = { es: new Date().toLocaleDateString("es-ES", { month: "long", year: "numeric" }), en: new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" }) };
 const VERSION = require("crypto").createHash("sha1")
-  .update(["styles.css", "main.js"].map((f) => require("fs").readFileSync(require("path").join(__dirname, f))).join("")).digest("hex").slice(0, 8);
+  .update(["styles.css", "main.js", "fonts.css"].map((f) => require("fs").readFileSync(require("path").join(__dirname, f))).join("")).digest("hex").slice(0, 8);
 
 function generar(D, idioma) {
   const EN = idioma === "en";
@@ -111,10 +113,15 @@ function generar(D, idioma) {
   <meta property="og:description" content="${esc(descripcion)}">
   <meta property="og:url" content="${esc(url)}">
   <meta property="og:locale" content="${t("es_ES", "en_GB")}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="${rec}fonts.css?v=${VERSION}">
   <link rel="icon" href="${rec}img/logo_mark.svg" type="image/svg+xml">
+  <link rel="icon" href="${rec}img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="${rec}img/apple-touch-icon.png">
+  <meta property="og:image" content="${URL_SITIO}img/compartir${t("-es", "")}.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(P.nombre)}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="${rec}styles.css?v=${VERSION}">${ld}
 </head>
 <body>
@@ -139,9 +146,9 @@ function generar(D, idioma) {
 
   <footer class="footer">
     <div class="footer__inner">
-      <div class="pie-marca">${marca("")}<div><strong>${esc(P.nombre)}</strong><br>${esc(P.cargo)}<br>${esc(P.universidad)}</div></div>
-      <div><h4>${t("Contacto", "Contact")}</h4><a href="mailto:${esc(P.correo)}">${esc(P.correo)}</a><br>${esc(P.direccion[1])}<br>${esc(P.direccion[3])}</div>
-      <div><h4>${t("Enlaces", "Links")}</h4>${enlaceExt(P.grupo.url, t("Web del GEC", "GEC website"))}<br>${enlaceExt(pestana("detalle"), t("Portal científico de la UAH", "UAH research portal"))}<br>${enlaceExt(P.perfiles[1][1], "ORCID")}<br>${enlaceExt(P.perfiles.find((x) => x[0] === "LinkedIn")[1], "LinkedIn")}</div>
+      <div class="pie-marca">${marca("")}<div><strong>${esc(P.nombre)}</strong><br>${esc(P.cargo)}<br>${esc(P.universidad)}<br><span class="actualizado">${t("Última actualización: ", "Last updated: ")}${ACTUALIZADO[idioma]}</span></div></div>
+      <div><h2 class="pie-tit">${t("Contacto", "Contact")}</h2><a href="mailto:${esc(P.correo)}">${esc(P.correo)}</a><br>${esc(P.direccion[1])}<br>${esc(P.direccion[3])}</div>
+      <div><h2 class="pie-tit">${t("Enlaces", "Links")}</h2>${enlaceExt(P.grupo.url, t("Web del GEC", "GEC website"))}<br>${enlaceExt(pestana("detalle"), t("Portal científico de la UAH", "UAH research portal"))}<br>${enlaceExt(P.perfiles[1][1], "ORCID")}<br>${enlaceExt(P.perfiles.find((x) => x[0] === "LinkedIn")[1], "LinkedIn")}<br><a href="${rec}cv/lorena-lozano-plata-cv-${idioma}.pdf" download>${t("CV en PDF", "CV (PDF)")}</a></div>
     </div>
   </footer>
   <script src="${rec}main.js?v=${VERSION}" defer></script>
@@ -231,7 +238,7 @@ function generar(D, idioma) {
     [R.investigacion, nProy, t("Proyectos competitivos", "Competitive projects"), t(`${D.proyectosIP.length} como investigadora principal, entre ellos la Cátedra ENIA IA3.`, `${D.proyectosIP.length} as principal investigator, including the ENIA IA3 Chair.`)],
     [R.publicaciones, D.articulos.length + D.libros.length, t("Artículos, libro y capítulos", "Articles, book and chapters"), t("En revistas de IEEE, Elsevier, IET y otras editoriales internacionales.", "In journals from IEEE, Elsevier, IET and other international publishers.")],
     [R.publicaciones + "#" + t("congresos", "conferences"), D.congresos.length, t("Comunicaciones a congresos", "Conference papers"), t("EuCAP, IEEE APS-URSI, ACES, PIERS y otros, desde 2001.", "EuCAP, IEEE APS-URSI, ACES, PIERS and others, since 2001.")],
-    [R.transferencia, nContr, t("Contratos con empresas", "Contracts with industry"), t("Altair, ESA, Volvo, Acciona Energía, INTA o CNES, entre otros. Además, una EBT y una patente.", "Altair, ESA, Volvo, Acciona Energía, INTA and CNES, among others. Also a technology company and a patent.")],
+    [R.transferencia, nContr, t("Contratos de I+D", "R&D contracts"), t("Altair, ESA, Volvo, Acciona Energía, INTA o CNES, entre otros. Además, una EBT y una patente.", "Altair, ESA, Volvo, Acciona Energía, INTA and CNES, among others. Also a technology company and a patent.")],
     [R.docencia, D.docencia.innovacion.length, t("Proyectos de innovación docente", "Teaching innovation projects"), t("Docencia en ocho titulaciones y trabajos de fin de grado y de máster.", "Teaching in eight degrees, and bachelor's and master's theses.")],
     [R.liderazgo, D.tesis.filter((x) => /^\d/.test(x.anio)).length, t("Tesis doctorales dirigidas", "PhD theses supervised"), t("Y una más en curso. También cargos de gestión en el Departamento y la Escuela.", "And one more ongoing. Also management posts in the Department and the School.")],
     [R.evaluacion, D.agencias.length, t("Organismos para los que he evaluado", "Organisations I have evaluated for"), t("ANECA, ACCUA, AGAUR o ARAID. También comités editoriales, tribunales y divulgación.", "ANECA, ACCUA, AGAUR and ARAID, among others. Also editorial boards, PhD examination boards and outreach.")],
@@ -254,13 +261,14 @@ function generar(D, idioma) {
             <a class="btn btn--rojo" href="${R.investigacion}">${t("Investigación", "Research")} →</a>
             <a class="btn btn--linea" href="${R.publicaciones}">${t("Publicaciones", "Publications")}</a>
             <a class="btn btn--linea" href="${R.contacto}">${t("Contacto", "Contact")}</a>
+            <a class="btn btn--linea" href="${t("../", "")}cv/lorena-lozano-plata-cv-${idioma}.pdf" download>${t("CV en PDF", "CV (PDF)")}</a>
           </div>
         </div>
         ${HAY_FOTO ? `<img class="retrato" src="${t("../", "")}img/foto.jpg" alt="Lorena Lozano Plata" width="340" height="340">` : marca("marca-grande")}
       </div>`
     },
     cuerpo: `
-      <section class="cifras-banda"><div class="wrap">${[["3", t("sexenios de investigación", "six-year research periods"), R.trayectoria + "#bloque-reconocimientos"], [D.articulos.length, t("artículos en revistas", "journal articles"), R.publicaciones + t("#articulos", "#articles")], [D.proyectosIP.length, t("proyectos como IP", "projects as PI"), R.investigacion + "#bloque-proyectos-ip"], [nContr, t("contratos con empresas", "industry contracts"), R.transferencia + "#bloque-contratos"]].map(([v, x, h]) => `<a class="c" href="${h}"><strong>${v}</strong><span>${x}</span></a>`).join("")}</div></section>
+      <section class="cifras-banda"><div class="wrap">${[["3", t("sexenios de investigación", "six-year research periods"), R.trayectoria + "#bloque-reconocimientos"], [D.articulos.length, t("artículos en revistas", "journal articles"), R.publicaciones + t("#articulos", "#articles")], [D.proyectosIP.length, t("proyectos como IP", "projects as PI"), R.investigacion + "#bloque-proyectos-ip"], [nContr, t("contratos de I+D", "R&D contracts"), R.transferencia + "#bloque-contratos"]].map(([v, x, h]) => `<a class="c" href="${h}"><strong>${v}</strong><span>${x}</span></a>`).join("")}</div></section>
       <div class="wrap">
         <section class="bloque">${sec(1, t("Perfil", "Profile"))}
           <p class="lead">${esc(P.bio[0])}</p>
@@ -271,13 +279,16 @@ function generar(D, idioma) {
             <div><dt>${t("Grupo", "Group")}</dt><dd>${enlaceExt(P.grupo.url, P.grupo.nombre)}</dd></div>
           </dl>
         </section>
-        <section class="bloque">${sec(2, t("Méritos por apartados", "At a glance"))}
+        ${D.novedades && D.novedades.length ? `<section class="bloque">${sec(2, t("Novedades", "News"))}
+          <ul class="lista novedades">${D.novedades.map((x) => `<li><span class="anio">${esc(x.fecha)}</span><div><div class="t"><a href="${R[{ "investigacion/": "investigacion", "liderazgo/": "liderazgo", "publicaciones/": "publicaciones", "evaluacion/": "evaluacion" }[x.enlace]]}">${esc(x.t)}</a></div><div class="meta">${esc(x.m)}</div></div></li>`).join("")}</ul>
+        </section>` : ""}
+        <section class="bloque">${sec(3, t("Méritos por apartados", "At a glance"))}
           <div class="grid grid--4">${indice.map(([r, n, x, y]) => `<a class="card indice" href="${r}"><span class="num">${n}</span><h3>${esc(x)}</h3><p>${esc(y)}</p></a>`).join("")}</div>
         </section>
       </div>
       ${bloqueEBT()}
       <div class="wrap">
-        <section class="bloque">${sec(3, t("Publicaciones recientes", "Recent publications"))}
+        <section class="bloque">${sec(4, t("Publicaciones recientes", "Recent publications"))}
           ${listaPublicaciones(D.articulos.slice(0, 3))}
           <p><a class="mono" href="${R.publicaciones}">${t("Ver todas las publicaciones", "See all publications")} →</a></p>
         </section>
@@ -303,7 +314,10 @@ function generar(D, idioma) {
     t(`Líneas de investigación y proyectos competitivos de ${P.nombre}: trazado de rayos, sección radar, inteligencia artificial, Cátedra ENIA IA3 con Indra y SIMUVIAL.`, `Research lines and competitive projects of ${P.nombre}: ray tracing, radar cross section, artificial intelligence, and the ENIA IA3 Chair with Indra.`));
 
   const anclas = t(["articulos", "libros", "preprints", "congresos"], ["articles", "books", "preprints", "conferences"]);
-  paginaSeccion("publicaciones", `<div class="wrap">
+  const I = D.impacto;
+  const bandaImpacto = I ? `<section class="cifras-banda"><div class="wrap">${[[I.citas, t("citas", "citations")], [I.h, t("índice h", "h-index")], [I.i10, t("índice i10", "i10-index")], [I.citasRecientes, t(`citas desde ${I.desde}`, `citations since ${I.desde}`)]].map(([v, x]) => `<a class="c" href="${I.url}" target="_blank" rel="noopener"><strong>${v}</strong><span>${x}</span></a>`).join("")}</div></section>
+    <div class="wrap"><p class="meta fuente-impacto">${t("Según", "Source:")} ${enlaceExt(I.url, "Google Scholar")}, ${t("consultado el", "accessed")} ${esc(I.fecha)}.</p></div>` : "";
+  paginaSeccion("publicaciones", bandaImpacto + `<div class="wrap">
     <div class="buscador"><label for="buscar">${t("Buscar en publicaciones", "Search publications")}</label><input id="buscar" type="search" placeholder="${t("Título, coautor, revista o año", "Title, co-author, journal or year")}" autocomplete="off"><span class="buscador__n" aria-live="polite"></span></div>
     <nav class="indice-pagina" aria-label="${t("En esta página", "On this page")}">${t(["Artículos", "Libro y capítulos", "Preprints", "Congresos"], ["Articles", "Book and chapters", "Preprints", "Conferences"]).map((x, i) => `<a href="#${anclas[i]}">${x}</a>`).join("")}</nav>
     ${bloques([
@@ -320,10 +334,10 @@ function generar(D, idioma) {
   const X = D.patente;
   paginaSeccion("transferencia", bloqueEBT(true) + `<div class="wrap">${bloques([
     [t("Clientes internacionales de newFASANT", "International clients of newFASANT"), `<div class="tabla-caja"><table class="tabla"><thead><tr>${t(["Cliente", "País", "Trabajo", "Periodo"], ["Client", "Country", "Work", "Period"]).map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${D.clientesEBT.map((c) => `<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td class="per">${esc(c[3])}</td></tr>`).join("")}</tbody></table></div>`],
-    [t("Patente", "Patent"), `<div class="card hito"><h3>${esc(X.titulo)}</h3><p>${esc(X.numero)}, ${t("concedida el", "granted on")} ${esc(X.concedida)}. ${t("Inventores", "Inventors")}: ${esc(X.inventores)}. ${t("Titular", "Assignee")}: ${esc(X.titular)}. ${esc(X.licencia)}. ${enlaceExt(X.url, t("Ver la patente", "View the patent"))}</p></div>`],
+    [t("Patente", "Patent"), `<div class="card hito"><h3>${esc(X.titulo)}</h3><p>${esc(X.numero)}, ${t("concedida el", "granted on")} ${esc(X.concedida)}. ${t("Inventores", "Inventors")}: ${esc(X.inventores)}. ${t("Titular", "Assignee")}: ${esc(X.titular)}. ${esc(X.licencia)}.${X.citas ? " " + esc(X.citas) + "." : ""} ${enlaceExt(X.url, t("Ver la patente", "View the patent"))}</p></div>`],
     [t("Contratos como investigadora principal", "Contracts as principal investigator"), listaProyectos(D.contratosIP), D.contratosIP.length, "bloque-contratos"],
     [t("Contratos como miembro del equipo", "Contracts as team member"), listaProyectos(D.contratosMiembro), D.contratosMiembro.length],
-    [t("Como becaria e investigadora en formación (1999-2006)", "As a research fellow and early-stage researcher (1999-2006)"), listaProyectos(D.contratosFormacion), D.contratosFormacion.length]
+    [t("Como becaria e investigadora en formación (1999-2007)", "As a research fellow and early-stage researcher (1999-2007)"), listaProyectos(D.contratosFormacion), D.contratosFormacion.length]
   ])}${masPortal("financiacion", "Fechas, entidades y equipos de cada contrato, en la pestaña de financiación del", "Dates, partners and teams for each contract are in the funding tab of the")}</div>`, t(`Transferencia de ${P.nombre}: cofundadora de newFASANT, adquirida por Altair en 2019, patente estadounidense y contratos con ESA, Volvo, NASA JPL o Acciona.`, `Technology transfer by ${P.nombre}: co-founder of newFASANT, acquired by Altair in 2019, a US patent and contracts with ESA, Volvo, NASA JPL and Acciona.`));
 
   const C = D.docencia;
@@ -357,10 +371,11 @@ function generar(D, idioma) {
   ])}</div>`, t(`Actividad de ${P.nombre} como editora, revisora y evaluadora (ANECA, ACCUA, AGAUR, ARAID), tribunales de tesis y divulgación científica.`, `Service by ${P.nombre} as editor, reviewer and evaluator (ANECA, ACCUA, AGAUR, ARAID), PhD examination boards and science outreach.`));
 
   paginaSeccion("contacto", `<div class="wrap"><section class="bloque"><div class="contacto">
-      <div class="card"><h3>${t("Correo", "Email")}</h3><p class="grande"><a href="mailto:${esc(P.correo)}">${esc(P.correo)}</a></p></div>
-      <div class="card"><h3>${t("Dirección", "Address")}</h3><address>${P.direccion.map(esc).join("<br>")}</address></div>
+      <div class="card"><h2 class="h3">${t("Correo", "Email")}</h2><p class="grande"><a href="mailto:${esc(P.correo)}">${esc(P.correo)}</a></p></div>
+      <div class="card"><h2 class="h3">${t("Dirección", "Address")}</h2><address>${P.direccion.map(esc).join("<br>")}</address></div>
     </div></section>
-    <section class="bloque">${sec(1, t("Perfiles en línea", "Online profiles"))}<div class="perfiles-botones">${perfiles.join("")}</div></section></div>`,
+    <section class="bloque">${sec(1, t("Perfiles en línea", "Online profiles"))}<div class="perfiles-botones">${perfiles.join("")}</div></section>
+    <section class="bloque">${sec(2, t("Currículum", "Curriculum vitae"))}<p class="intro">${t("CV resumido, generado con los mismos datos que esta web.", "Short CV, generated from the same data as this website.")}</p><p><a class="btn btn--rojo" href="${t("../../", "../")}cv/lorena-lozano-plata-cv-${idioma}.pdf" download>${t("Descargar el CV en PDF", "Download the CV (PDF)")}</a> <a class="btn btn--linea btn--claro" href="${t("../../", "../")}cv/lorena-lozano-plata-cv-${idioma === "es" ? "en" : "es"}.pdf" download>${t("English version", "Versión en español")}</a></p></section></div>`,
     t(`Contacto de ${P.nombre}: ${P.correo}. ${P.direccion[1]}.`, `Contact ${P.nombre}: ${P.correo}. ${P.direccion[1]}.`));
 
   // 404: una sola, en el idioma principal (rutas absolutas: GitHub Pages la sirve en cualquier dirección)
